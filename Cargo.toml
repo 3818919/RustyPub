@@ -1,6 +1,6 @@
 [package]
 name = "rustypub"
-version = "0.1.1"
+version = "1.0.0"
 edition = "2021"
 description = "Desktop PUB editor for Endless Online"
 authors = ["Vexx"]
