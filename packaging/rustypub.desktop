@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=RustyPub
+Comment=Edit Endless Online PUB files
+Exec=rustypub
+Icon=rustypub
+Type=Application
+Categories=Utility;
+Terminal=false

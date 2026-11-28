@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RustyPub</title>
+  <link rel="icon" href="/icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/editor.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand"><img src="/icon.png" alt=""><span>RustyPub</span></div>
+    <nav aria-label="PUB files" id="tabs"></nav>
+    <div class="header-actions">
+      <button id="about" class="icon-button" aria-label="About RustyPub" title="About RustyPub">ⓘ</button>
+      <button id="settings">Settings</button>
+      <button id="export" class="primary" disabled>Export PUBs</button>
+    </div>
+  </header>
+  <main>
+    <section class="library" aria-labelledby="library-title">
+      <div class="library-toolbar">
+        <div class="title-line"><h1 id="library-title">Items</h1><span id="filename"></span></div>
+        <div class="filter-line">
+          <input id="search" type="search" aria-label="Find entries" placeholder="Find by name or ID" disabled>
+          <label class="checkbox"><input id="show-empty" type="checkbox" disabled> Empty slots</label>
+          <button id="add" disabled>+ Add entry</button>
+        </div>
+      </div>
+      <div id="entry-scroll" class="entry-scroll"><div id="grid" class="grid"></div></div>
+      <div class="library-footer"><span id="record-count"></span></div>
+    </section>
+    <aside class="inspector" aria-label="Entry editor">
+      <div id="inspector-heading" class="inspector-heading"></div>
+      <div id="inspector-body" class="inspector-body"></div>
+    </aside>
+  </main>
+  <footer class="status-bar"><span id="status" role="status">Opening RustyPub…</span><span id="dirty" hidden>● Unsaved changes</span></footer>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-header"><h2 id="settings-title">Settings</h2><button class="close" data-close aria-label="Close">×</button></div>
+    <form id="settings-form">
+      <label for="gfx-path">GFX directory</label>
+      <div class="path-field"><input id="gfx-path" name="gfx" placeholder="Folder containing gfx###.egf"><button type="button" data-browse="gfx">Browse…</button></div>
+      <label for="pubs-path">PUB directory</label>
+      <div class="path-field"><input id="pubs-path" name="pubs" placeholder="Folder containing the four PUB files"><button type="button" data-browse="pubs">Browse…</button></div>
+      <label for="export-path">Export directory <small>Optional</small></label>
+      <div class="path-field"><input id="export-path" name="export" placeholder="Ask for a folder each time"><button type="button" data-browse="export">Browse…</button></div>
+      <p id="settings-error" class="error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" data-close>Cancel</button><button type="submit" class="primary">Save settings</button></div>
+    </form>
+  </dialog>
+  <dialog id="picker-dialog" aria-labelledby="picker-title">
+    <div class="dialog-header"><h2 id="picker-title"></h2><button class="close" data-close aria-label="Close">×</button></div>
+    <input id="picker-search" type="search" aria-label="Find graphic ID" placeholder="Find graphic ID">
+    <div id="picker-scroll"><div id="picker-grid" class="grid"></div></div>
+    <div class="dialog-actions picker-footer"><span id="picker-count"></span></div>
+  </dialog>
+  <dialog id="about-dialog" aria-labelledby="about-title">
+    <div class="dialog-header"><h2 id="about-title">About RustyPub</h2><button class="close" data-close aria-label="Close">×</button></div>
+    <div class="credits"><img src="/icon.png" alt="Wooden pub sign with a crescent moon and beer tankard"><strong>Made by Vexx</strong><button class="link" id="website">https://vexx.info</button><span id="version"></span></div>
+  </dialog>
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="dialog-header"><h2 id="confirm-title"></h2></div>
+    <p id="confirm-text"></p>
+    <form method="dialog" class="dialog-actions"><button value="cancel" autofocus>Cancel</button><button class="primary" id="confirm-button" value="confirm"></button></form>
+  </dialog>
+</body>
+</html>
